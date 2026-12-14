@@ -31,7 +31,6 @@ public class WithoutTransposition implements Supplier<Controller> {
 
                         .withKillerMoveSorter()
                         .withRecaptureSorter()
-                        .withMvvLvaSorter()
 
                         .withAspirationWindows()
 
