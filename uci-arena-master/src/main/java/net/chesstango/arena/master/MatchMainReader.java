@@ -24,7 +24,7 @@ import java.util.stream.Stream;
 @Slf4j
 public class MatchMainReader {
 
-    private static final Path responsesStore = Path.of("C:\\java\\projects\\chess\\chess-utils\\testing\\matches\\2026-12-14-17-27-06");
+    private static final Path responsesStore = Path.of("C:\\Java\\projects\\chess\\chess-utils\\engines\\Tango\\Tango-v1.12.0\\matches\\2026-12-15-11-51-37-10min-Tofiks1.3.0");
 
     public static void main(String[] args) {
         List<MatchResponse> matchResponses = loadMatchResponses(responsesStore);

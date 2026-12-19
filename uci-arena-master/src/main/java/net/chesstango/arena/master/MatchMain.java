@@ -173,6 +173,7 @@ public class MatchMain {
 
     private static Stream<PGN> fromFEN() {
         List<String> fenList = List.of(FEN.START_POSITION_STRING);
+        //List<String> fenList = List.of("1b4r1/1R6/3p4/2pPpb1k/r1P5/5PK1/PR3P2/8 w - - 1 55");
         return fenList
                 .stream()
                 .map(FEN::from)
