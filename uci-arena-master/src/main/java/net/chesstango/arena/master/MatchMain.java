@@ -8,7 +8,7 @@ import net.chesstango.arena.core.matchtypes.MatchByClock;
 import net.chesstango.arena.core.matchtypes.MatchType;
 import net.chesstango.arena.reports.MatchesByClockReport;
 import net.chesstango.arena.reports.MatchesBySearchManagerReport;
-import net.chesstango.arena.reports.MatchesByEngineWDLReport;
+import net.chesstango.arena.reports.MatchesByWDLReport;
 import net.chesstango.arena.master.common.ControllerPoolFactory;
 import net.chesstango.arena.master.common.MatchMultiple;
 import net.chesstango.arena.master.common.MatchSide;
@@ -100,7 +100,7 @@ public class MatchMain {
         List<MatchResult> matchResult = new MatchMain(engine1Supplier, engine2Supplier)
                 .play(fromFEN());
 
-        new MatchesByEngineWDLReport()
+        new MatchesByWDLReport()
                 .withMatchResults(matchResult)
                 .printReport(System.out);
 

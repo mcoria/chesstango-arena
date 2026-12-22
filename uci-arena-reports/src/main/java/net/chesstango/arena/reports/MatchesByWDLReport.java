@@ -13,7 +13,7 @@ import java.util.*;
  *
  * @author Mauricio Coria
  */
-public class MatchesByEngineWDLReport implements Report {
+public class MatchesByWDLReport implements Report {
 
     private final List<ReportRowModel> reportRowModels = new ArrayList<>();
 
@@ -22,7 +22,7 @@ public class MatchesByEngineWDLReport implements Report {
     private Comparator<? super ReportRowModel> theComparator = Comparator.comparing(row -> row.engineName);
 
     @Override
-    public MatchesByEngineWDLReport printReport(PrintStream output) {
+    public MatchesByWDLReport printReport(PrintStream output) {
         out = output;
         print();
         return this;
@@ -31,7 +31,7 @@ public class MatchesByEngineWDLReport implements Report {
     /**
      * @param matchResults
      */
-    public MatchesByEngineWDLReport withMatchResults(List<MatchResult> matchResults) {
+    public MatchesByWDLReport withMatchResults(List<MatchResult> matchResults) {
         Set<String> engineNames = new HashSet<>();
 
         matchResults
@@ -54,7 +54,7 @@ public class MatchesByEngineWDLReport implements Report {
         return this;
     }
 
-    public MatchesByEngineWDLReport sortBy(Comparator<ReportRowModel> comparator) {
+    public MatchesByWDLReport sortBy(Comparator<ReportRowModel> comparator) {
         theComparator = comparator;
         return this;
     }
