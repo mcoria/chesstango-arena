@@ -65,11 +65,16 @@ public class MatchesByTerminationReport implements Report {
 
         row.engineName = engineName;
 
-        row.wonNormal = matchResult
+        row.playedGames = matchResult
                 .stream()
                 .map(MatchResult::pgn)
-                .filter(pgn -> Objects.equals(pgn.getWhite(), engineName))
-                .filter(pgn -> Objects.equals(PGN.Result.WHITE_WINS, pgn.getResult()))
+                .filter(pgn -> Objects.equals(pgn.getWhite(), engineName) || Objects.equals(pgn.getBlack(), engineName))
+                .count();
+
+        row.normal = matchResult
+                .stream()
+                .map(MatchResult::pgn)
+                .filter(pgn -> Objects.equals(pgn.getWhite(), engineName) || Objects.equals(pgn.getBlack(), engineName))
                 .filter(pgn -> Objects.equals(PGN.Termination.NORMAL, pgn.getTermination()))
                 .count();
 
@@ -81,11 +86,28 @@ public class MatchesByTerminationReport implements Report {
                 .filter(pgn -> Objects.equals(PGN.Termination.TIME_FORFEIT, pgn.getTermination()))
                 .count();
 
-
-        row.playedGames = matchResult
+        row.wonTimeOut += matchResult
                 .stream()
                 .map(MatchResult::pgn)
-                .filter(pgn -> Objects.equals(pgn.getWhite(), engineName) || Objects.equals(pgn.getBlack(), engineName))
+                .filter(pgn -> Objects.equals(pgn.getBlack(), engineName))
+                .filter(pgn -> Objects.equals(PGN.Result.BLACK_WINS, pgn.getResult()))
+                .filter(pgn -> Objects.equals(PGN.Termination.TIME_FORFEIT, pgn.getTermination()))
+                .count();
+
+        row.lostTimeOut = matchResult
+                .stream()
+                .map(MatchResult::pgn)
+                .filter(pgn -> Objects.equals(pgn.getWhite(), engineName))
+                .filter(pgn -> Objects.equals(PGN.Result.BLACK_WINS, pgn.getResult()))
+                .filter(pgn -> Objects.equals(PGN.Termination.TIME_FORFEIT, pgn.getTermination()))
+                .count();
+
+        row.lostTimeOut += matchResult
+                .stream()
+                .map(MatchResult::pgn)
+                .filter(pgn -> Objects.equals(pgn.getBlack(), engineName))
+                .filter(pgn -> Objects.equals(PGN.Result.WHITE_WINS, pgn.getResult()))
+                .filter(pgn -> Objects.equals(PGN.Termination.TIME_FORFEIT, pgn.getTermination()))
                 .count();
 
 
@@ -94,24 +116,25 @@ public class MatchesByTerminationReport implements Report {
 
 
     private void print() {
-        out.print("\n Matches report \n");
-        out.print(" _____________________________________________________________________________________________________________________________________________________________\n");
-        out.print("|ENGINE NAME                        |   GAMES |WHITE WON|BLACK WON|\n");
+        out.print("\n Termination report \n");
+        out.print(" __________________________________________________________________________________\n");
+        out.print("|ENGINE NAME                        |   GAMES |  NORMAL |TIME OUT WON|TIME OUT LOST|\n");
 
         reportRowModels.stream()
                 .sorted(theComparator)
                 .forEach(row -> {
-                    out.printf("|%34s |%8d |%8d |%8d |\n", row.engineName, row.playedGames, row.wonNormal, row.wonTimeOut);
+                    out.printf("|%34s |%8d |%8d |%11d |%12d |\n", row.engineName, row.playedGames, row.normal, row.wonTimeOut, row.lostTimeOut);
                 });
-        out.print(" -------------------------------------------------------------------------------------------------------------------------------------------------------------\n");
+        out.print(" ----------------------------------------------------------------------------------\n");
     }
 
 
     @Getter
     public static class ReportRowModel {
         String engineName;
-        long wonNormal;
+        long normal;
         long wonTimeOut;
+        long lostTimeOut;
         long playedGames;
     }
 

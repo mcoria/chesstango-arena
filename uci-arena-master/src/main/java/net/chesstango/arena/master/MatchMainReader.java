@@ -36,7 +36,7 @@ public class MatchMainReader {
         new MatchesByWDLReport()
                 .withMatchResults(matchResult)
                 //.withMatchResult(List.of(engineController1, engineController2), matchResult)
-                .sortBy(Comparator.comparing(MatchesByWDLReport.ReportRowModel::getWinPercentage).reversed())
+                //.sortBy(Comparator.comparing(MatchesByWDLReport.ReportRowModel::getWinPercentage).reversed())
                 .printReport(System.out);
 
         new MatchesByTerminationReport()
