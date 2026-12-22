@@ -2,8 +2,8 @@ package net.chesstango.arena.master;
 
 import lombok.extern.slf4j.Slf4j;
 import net.chesstango.arena.core.MatchResult;
-import net.chesstango.arena.core.reports.MatchesByClockReport;
-import net.chesstango.arena.core.reports.MatchesReport;
+import net.chesstango.arena.reports.MatchesByClockReport;
+import net.chesstango.arena.reports.MatchesReport;
 import net.chesstango.arena.worker.MatchResponse;
 
 import java.io.ByteArrayInputStream;

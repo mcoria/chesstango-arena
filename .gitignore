@@ -1,10 +1,11 @@
-uci-arena/target/
+uci-arena-core/target/
 uci-arena-ipc/target/
+uci-arena/target/
+uci-arena-master/target/
+uci-arena-reports/target/
 uci-arena-web/target/
+uci-arena-worker/target/
 uci-gui/target/
 uci-proxy/target/
 matches.pgn
 .idea/
-uci-arena-master/target/
-uci-arena-worker/target/
-uci-arena-core/target/

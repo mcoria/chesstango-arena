@@ -21,4 +21,5 @@ module net.chesstango.arena.master {
 
     requires static lombok;
     requires com.rabbitmq.client;
+    requires net.chesstango.arena.reports;
 }

@@ -1,4 +1,4 @@
-package net.chesstango.arena.core.reports;
+package net.chesstango.arena.reports;
 
 import net.chesstango.arena.core.MatchResult;
 import net.chesstango.gardel.pgn.PGN;

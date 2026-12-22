@@ -42,6 +42,10 @@
             <groupId>net.chesstango</groupId>
             <artifactId>uci-arena-worker</artifactId>
         </dependency>
+        <dependency>
+            <groupId>net.chesstango</groupId>
+            <artifactId>uci-arena-reports</artifactId>
+        </dependency>
 
         <dependency>
             <groupId>com.rabbitmq</groupId>
