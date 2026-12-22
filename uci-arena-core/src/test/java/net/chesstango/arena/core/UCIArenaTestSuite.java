@@ -1,7 +1,7 @@
 package net.chesstango.arena.core;
 
 
-import net.chesstango.arena.core.reports.MatchesByClockTest;
+import net.chesstango.arena.core.reports.MatchesByClockReportTest;
 import org.junit.platform.suite.api.SelectClasses;
 import org.junit.platform.suite.api.Suite;
 
@@ -10,6 +10,6 @@ import org.junit.platform.suite.api.Suite;
  *
  */
 @Suite
-@SelectClasses({MatchTest.class, MatchesByClockTest.class})
+@SelectClasses({MatchTest.class, MatchesByClockReportTest.class})
 public class UCIArenaTestSuite {
 }

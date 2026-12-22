@@ -14,7 +14,7 @@ import java.util.*;
  *
  * @author Mauricio Coria
  */
-public class MatchesByClock {
+public class MatchesByClockReport {
 
     @Getter
     private final List<ReportRowModel> reportRowModels = new ArrayList<>();
@@ -23,7 +23,7 @@ public class MatchesByClock {
 
     private PrintStream out;
 
-    public MatchesByClock withMathResults(List<MatchResult> matchResult) {
+    public MatchesByClockReport withMathResults(List<MatchResult> matchResult) {
 
         Set<String> engines = new HashSet<>();
 
@@ -130,7 +130,7 @@ public class MatchesByClock {
                 .plusMillis(millis);
     }
 
-    public MatchesByClock printReport(PrintStream output) {
+    public MatchesByClockReport printReport(PrintStream output) {
         out = output;
         print();
         return this;

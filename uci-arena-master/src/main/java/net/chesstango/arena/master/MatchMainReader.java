@@ -2,9 +2,7 @@ package net.chesstango.arena.master;
 
 import lombok.extern.slf4j.Slf4j;
 import net.chesstango.arena.core.MatchResult;
-import net.chesstango.arena.core.reports.MatchesByClock;
-import net.chesstango.arena.core.reports.MatchesBySearchManager;
-import net.chesstango.arena.core.reports.MatchesByTreeSummaryReport;
+import net.chesstango.arena.core.reports.MatchesByClockReport;
 import net.chesstango.arena.core.reports.MatchesReport;
 import net.chesstango.arena.worker.MatchResponse;
 
@@ -24,7 +22,7 @@ import java.util.stream.Stream;
 @Slf4j
 public class MatchMainReader {
 
-    private static final Path responsesStore = Path.of("C:\\Java\\projects\\chess\\chess-utils\\engines\\Tango\\Tango-v1.12.0\\matches\\2026-12-15-11-51-37-10min-Tofiks1.3.0");
+    private static final Path responsesStore = Path.of("C:\\java\\projects\\chess\\chess-utils\\testing\\matches\\2026-12-20-09-56-24");
 
     public static void main(String[] args) {
         List<MatchResponse> matchResponses = loadMatchResponses(responsesStore);
@@ -41,18 +39,17 @@ public class MatchMainReader {
                 .printReport(System.out);
 
 
-        new MatchesByClock()
+        new MatchesByClockReport()
                 .withMathResults(matchResult)
                 .printReport(System.out);
 
+        /*
         new MatchesBySearchManager()
                 //.breakByGame()
                 //.breakByColor()
                 .withMathResults(matchResult)
                 .printReport(System.out);
 
-
-        /*
         new MatchesByTreeSummaryReport()
                 //.withCollisionStatistics()
                 .withNodesVisitedStatistics()
@@ -65,8 +62,6 @@ public class MatchMainReader {
         new MatchesByTreeDetailsReport()
                 .withMathResults(matchResult)
                 .printReport(System.out);
-
-
 
         new MatchToWindowsDump()
                 .dump(matchResult);

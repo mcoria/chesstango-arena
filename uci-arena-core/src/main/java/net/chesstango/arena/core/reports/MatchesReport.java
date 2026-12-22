@@ -32,10 +32,22 @@ public class MatchesReport {
     public MatchesReport withMatchResults(List<MatchResult> matchResults) {
         Set<String> engineNames = new HashSet<>();
 
-        matchResults.stream().map(MatchResult::pgn).map(PGN::getWhite).forEach(engineNames::add);
-        matchResults.stream().map(MatchResult::pgn).map(PGN::getBlack).forEach(engineNames::add);
+        matchResults
+                .stream()
+                .map(MatchResult::pgn)
+                .map(PGN::getWhite)
+                .forEach(engineNames::add);
 
-        engineNames.stream().map(engineName -> createRowModel(engineName, matchResults)).forEach(reportRowModels::add);
+        matchResults
+                .stream()
+                .map(MatchResult::pgn)
+                .map(PGN::getBlack)
+                .forEach(engineNames::add);
+
+        engineNames
+                .stream()
+                .map(engineName -> createRowModel(engineName, matchResults))
+                .forEach(reportRowModels::add);
 
         return this;
     }

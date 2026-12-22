@@ -13,7 +13,7 @@ import java.util.function.Predicate;
  *
  * @author Mauricio Coria
  */
-public class MatchesBySearchManager {
+public class MatchesBySearchManagerReport {
     private enum BreakType {
         NONE,
         COLOR,      // Resta implementar
@@ -24,13 +24,13 @@ public class MatchesBySearchManager {
 
     private BreakType breakType = BreakType.NONE;
 
-    public MatchesBySearchManager printReport(PrintStream output) {
+    public MatchesBySearchManagerReport printReport(PrintStream output) {
         searchesSummaryReport.printReport(output);
         return this;
     }
 
 
-    public MatchesBySearchManager withMathResults(List<MatchResult> matchResults) {
+    public MatchesBySearchManagerReport withMathResults(List<MatchResult> matchResults) {
         Set<String> engines = new HashSet<>();
         Set<String> events = new HashSet<>();
 
@@ -110,12 +110,12 @@ public class MatchesBySearchManager {
     }
 
 
-    public MatchesBySearchManager breakByColor() {
+    public MatchesBySearchManagerReport breakByColor() {
         this.breakType = BreakType.COLOR;
         return this;
     }
 
-    public MatchesBySearchManager breakByGame() {
+    public MatchesBySearchManagerReport breakByGame() {
         this.breakType = BreakType.GAMES;
         return this;
     }

@@ -6,8 +6,8 @@ import net.chesstango.arena.core.listeners.MatchBroadcaster;
 import net.chesstango.arena.core.listeners.SavePGNGame;
 import net.chesstango.arena.core.matchtypes.MatchByClock;
 import net.chesstango.arena.core.matchtypes.MatchType;
-import net.chesstango.arena.core.reports.MatchesByClock;
-import net.chesstango.arena.core.reports.MatchesBySearchManager;
+import net.chesstango.arena.core.reports.MatchesByClockReport;
+import net.chesstango.arena.core.reports.MatchesBySearchManagerReport;
 import net.chesstango.arena.core.reports.MatchesReport;
 import net.chesstango.arena.master.common.ControllerPoolFactory;
 import net.chesstango.arena.master.common.MatchMultiple;
@@ -105,13 +105,13 @@ public class MatchMain {
                 .printReport(System.out);
 
 
-        new MatchesBySearchManager()
+        new MatchesBySearchManagerReport()
                 .breakByGame()
                 //.breakByColor()
                 .withMathResults(matchResult)
                 .printReport(System.out);
 
-        new MatchesByClock()
+        new MatchesByClockReport()
                 .withMathResults(matchResult)
                 .printReport(System.out);
 

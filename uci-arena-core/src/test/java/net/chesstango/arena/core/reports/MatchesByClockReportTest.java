@@ -12,7 +12,7 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 /**
  * @author Mauricio Coria
  */
-public class MatchesByClockTest {
+public class MatchesByClockReportTest {
 
     /**
      * Tests the {@code withMathResults} method in the {@code MatchesByClock} class.
@@ -21,7 +21,7 @@ public class MatchesByClockTest {
     @Test
     void testWithMathResults_singlePGN() {
         // Arrange
-        MatchesByClock matchesByClock = new MatchesByClock();
+        MatchesByClockReport matchesByClockReport = new MatchesByClockReport();
 
         String pgnString =
                 """
@@ -44,19 +44,19 @@ public class MatchesByClockTest {
         MatchResult matchResult = new MatchResult(pgn, null, null);
 
         // Act
-        matchesByClock.withMathResults(List.of(matchResult));
+        matchesByClockReport.withMathResults(List.of(matchResult));
 
         // Assert
-        assertEquals(2, matchesByClock.getReportRowModels().size());
+        assertEquals(2, matchesByClockReport.getReportRowModels().size());
 
-        MatchesByClock.ReportRowModel engine1Row = matchesByClock.getReportRowModels().stream()
+        MatchesByClockReport.ReportRowModel engine1Row = matchesByClockReport.getReportRowModels().stream()
                 .filter(row -> row.getEngineName().equals("Engine1"))
                 .findFirst()
                 .orElse(null);
         assertNotNull(engine1Row);
         assertEquals("00:00:03:46", engine1Row.getElapsedTimeTotal());
 
-        MatchesByClock.ReportRowModel engine2Row = matchesByClock.getReportRowModels().stream()
+        MatchesByClockReport.ReportRowModel engine2Row = matchesByClockReport.getReportRowModels().stream()
                 .filter(row -> row.getEngineName().equals("Engine2"))
                 .findFirst()
                 .orElse(null);
@@ -70,7 +70,7 @@ public class MatchesByClockTest {
     @Test
     void testWithMathResults_multiplePGNs() {
         // Arrange
-        MatchesByClock matchesByClock = new MatchesByClock();
+        MatchesByClockReport matchesByClockReport = new MatchesByClockReport();
 
         String pgnString1 =
                 """
@@ -114,19 +114,19 @@ public class MatchesByClockTest {
 
 
         // Act
-        matchesByClock.withMathResults(List.of(matchResult1, matchResult2));
+        matchesByClockReport.withMathResults(List.of(matchResult1, matchResult2));
 
         // Assert
-        assertEquals(2, matchesByClock.getReportRowModels().size());
+        assertEquals(2, matchesByClockReport.getReportRowModels().size());
 
-        MatchesByClock.ReportRowModel engine1Row = matchesByClock.getReportRowModels().stream()
+        MatchesByClockReport.ReportRowModel engine1Row = matchesByClockReport.getReportRowModels().stream()
                 .filter(row -> row.getEngineName().equals("Engine1"))
                 .findFirst()
                 .orElse(null);
         assertNotNull(engine1Row);
         assertEquals("00:00:10:01", engine1Row.getElapsedTimeTotal());
 
-        MatchesByClock.ReportRowModel engine2Row = matchesByClock.getReportRowModels().stream()
+        MatchesByClockReport.ReportRowModel engine2Row = matchesByClockReport.getReportRowModels().stream()
                 .filter(row -> row.getEngineName().equals("Engine2"))
                 .findFirst()
                 .orElse(null);
@@ -140,7 +140,7 @@ public class MatchesByClockTest {
     @Test
     void testWithMathResults_noElapsedTimeInPGN() {
         // Arrange
-        MatchesByClock matchesByClock = new MatchesByClock();
+        MatchesByClockReport matchesByClockReport = new MatchesByClockReport();
 
         String pgnString =
                 """
@@ -162,13 +162,13 @@ public class MatchesByClockTest {
         MatchResult matchResult = new MatchResult(pgn, null, null);
 
         // Act
-        matchesByClock.withMathResults(List.of(matchResult));
+        matchesByClockReport.withMathResults(List.of(matchResult));
 
-        List<MatchesByClock.ReportRowModel> rowModels = matchesByClock.getReportRowModels();
+        List<MatchesByClockReport.ReportRowModel> rowModels = matchesByClockReport.getReportRowModels();
 
         assertEquals(2, rowModels.size());
 
-        for (MatchesByClock.ReportRowModel rowModel : rowModels) {
+        for (MatchesByClockReport.ReportRowModel rowModel : rowModels) {
             assertEquals("00:00:00:00", rowModel.getElapsedTimeTotal());
             assertEquals("00:00:00:00", rowModel.getRemainingTimeTotal());
         }
