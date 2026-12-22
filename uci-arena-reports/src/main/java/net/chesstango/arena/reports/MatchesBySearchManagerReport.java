@@ -2,6 +2,7 @@ package net.chesstango.arena.reports;
 
 import net.chesstango.arena.core.MatchResult;
 import net.chesstango.engine.SearchResponse;
+import net.chesstango.reports.Report;
 import net.chesstango.reports.engine.SearchManagerSummaryReport;
 
 import java.io.PrintStream;
@@ -13,7 +14,7 @@ import java.util.function.Predicate;
  *
  * @author Mauricio Coria
  */
-public class MatchesBySearchManagerReport {
+public class MatchesBySearchManagerReport implements Report {
     private enum BreakType {
         NONE,
         COLOR,      // Resta implementar
@@ -24,6 +25,7 @@ public class MatchesBySearchManagerReport {
 
     private BreakType breakType = BreakType.NONE;
 
+    @Override
     public MatchesBySearchManagerReport printReport(PrintStream output) {
         searchesSummaryReport.printReport(output);
         return this;

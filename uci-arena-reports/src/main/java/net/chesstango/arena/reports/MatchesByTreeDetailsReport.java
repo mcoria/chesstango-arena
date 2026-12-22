@@ -3,6 +3,7 @@ package net.chesstango.arena.reports;
 
 import net.chesstango.arena.core.MatchResult;
 import net.chesstango.engine.SearchByTreeResult;
+import net.chesstango.reports.Report;
 import net.chesstango.reports.search.DetailsReport;
 import net.chesstango.search.SearchResult;
 
@@ -16,10 +17,11 @@ import java.util.Objects;
  *
  * @author Mauricio Coria
  */
-public class MatchesByTreeDetailsReport {
+public class MatchesByTreeDetailsReport implements Report {
     private final DetailsReport searchesByTreeReport = new DetailsReport();
 
 
+    @Override
     public MatchesByTreeDetailsReport printReport(PrintStream out) {
         this.searchesByTreeReport.printReport(out);
         return this;

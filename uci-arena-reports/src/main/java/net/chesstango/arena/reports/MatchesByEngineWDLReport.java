@@ -3,6 +3,7 @@ package net.chesstango.arena.reports;
 import lombok.Getter;
 import net.chesstango.arena.core.MatchResult;
 import net.chesstango.gardel.pgn.PGN;
+import net.chesstango.reports.Report;
 
 import java.io.PrintStream;
 import java.util.*;
@@ -12,7 +13,7 @@ import java.util.*;
  *
  * @author Mauricio Coria
  */
-public class MatchesReport {
+public class MatchesByEngineWDLReport implements Report {
 
     private final List<ReportRowModel> reportRowModels = new ArrayList<>();
 
@@ -20,7 +21,8 @@ public class MatchesReport {
 
     private Comparator<? super ReportRowModel> theComparator = Comparator.comparing(row -> row.engineName);
 
-    public MatchesReport printReport(PrintStream output) {
+    @Override
+    public MatchesByEngineWDLReport printReport(PrintStream output) {
         out = output;
         print();
         return this;
@@ -29,7 +31,7 @@ public class MatchesReport {
     /**
      * @param matchResults
      */
-    public MatchesReport withMatchResults(List<MatchResult> matchResults) {
+    public MatchesByEngineWDLReport withMatchResults(List<MatchResult> matchResults) {
         Set<String> engineNames = new HashSet<>();
 
         matchResults
@@ -52,7 +54,7 @@ public class MatchesReport {
         return this;
     }
 
-    public MatchesReport sortBy(Comparator<ReportRowModel> comparator) {
+    public MatchesByEngineWDLReport sortBy(Comparator<ReportRowModel> comparator) {
         theComparator = comparator;
         return this;
     }

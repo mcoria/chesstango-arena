@@ -3,7 +3,7 @@ package net.chesstango.arena.master;
 import lombok.extern.slf4j.Slf4j;
 import net.chesstango.arena.core.MatchResult;
 import net.chesstango.arena.reports.MatchesByClockReport;
-import net.chesstango.arena.reports.MatchesReport;
+import net.chesstango.arena.reports.MatchesByEngineWDLReport;
 import net.chesstango.arena.worker.MatchResponse;
 
 import java.io.ByteArrayInputStream;
@@ -32,10 +32,10 @@ public class MatchMainReader {
                 .map(MatchResponse::getMatchResult)
                 .toList();
 
-        new MatchesReport()
+        new MatchesByEngineWDLReport()
                 .withMatchResults(matchResult)
                 //.withMatchResult(List.of(engineController1, engineController2), matchResult)
-                .sortBy(Comparator.comparing(MatchesReport.ReportRowModel::getWinPercentage).reversed())
+                .sortBy(Comparator.comparing(MatchesByEngineWDLReport.ReportRowModel::getWinPercentage).reversed())
                 .printReport(System.out);
 
 

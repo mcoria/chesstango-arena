@@ -4,6 +4,7 @@ import lombok.Getter;
 import net.chesstango.arena.core.MatchResult;
 import net.chesstango.gardel.fen.FEN;
 import net.chesstango.gardel.pgn.PGNMove;
+import net.chesstango.reports.Report;
 
 import java.io.PrintStream;
 import java.time.Duration;
@@ -14,7 +15,7 @@ import java.util.*;
  *
  * @author Mauricio Coria
  */
-public class MatchesByClockReport {
+public class MatchesByClockReport implements Report {
 
     @Getter
     private final List<ReportRowModel> reportRowModels = new ArrayList<>();
@@ -130,6 +131,7 @@ public class MatchesByClockReport {
                 .plusMillis(millis);
     }
 
+    @Override
     public MatchesByClockReport printReport(PrintStream output) {
         out = output;
         print();
