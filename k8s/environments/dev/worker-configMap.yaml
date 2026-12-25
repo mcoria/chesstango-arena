@@ -7,3 +7,4 @@ data:
   ENGINE_CATALOG: "/engines/catalog_linux"
   POLYGLOT_FILE: "/books/polyglot/komodo.bin"
   SYZYGY_PATH: "/syzygy/3-4-5:/syzygy/6-WDL:/syzygy/6-DTZ"
+  HASH_SIZE: "64"

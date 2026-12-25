@@ -18,11 +18,13 @@ import java.util.stream.Collectors;
 public class WithTables implements Supplier<Controller> {
     private final String POLYGLOT_FILE;
     private final String SYZYGY_PATH;
+    private final String HASH_SIZE;
 
 
     public WithTables() {
         POLYGLOT_FILE = System.getenv("POLYGLOT_FILE");
         SYZYGY_PATH = System.getenv("SYZYGY_PATH");
+        HASH_SIZE = System.getenv("HASH_SIZE");
     }
 
     @Override
@@ -40,6 +42,10 @@ public class WithTables implements Supplier<Controller> {
                         .map(Paths::get)
                         .collect(Collectors.toSet());
                 config.setSyzygyDirs(syzygyDirs);
+            }
+
+            if (Objects.nonNull(HASH_SIZE)) {
+                config.setHashSizeMB(Integer.parseInt(HASH_SIZE));
             }
         });
     }
