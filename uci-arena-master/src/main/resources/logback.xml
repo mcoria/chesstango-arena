@@ -5,9 +5,9 @@
 
     <logger level="INFO" name="net.chesstango"/>
 
-    <!--logger level="TRACE" name="net.chesstango.uci.gui"/ -->
-    <!--logger level="TRACE" name="net.chesstango.uci.proxy"/ -->
-    <!--logger level="TRACE" name="net.chesstango.uci.engine"/ -->
+    <logger level="DEBUG" name="net.chesstango.uci.gui"/>
+    <!--logger level="DEBUG" name="net.chesstango.uci.proxy"/ -->
+    <!--logger level="DEBUG" name="net.chesstango.uci.engine"/ -->
 
     <!--logger level="INFO" name="net.chesstango.engine"/ -->
 

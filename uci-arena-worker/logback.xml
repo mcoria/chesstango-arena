@@ -3,8 +3,9 @@
 		<appender-ref ref="STDOUT" />
 	</root>
 
-    <logger level="INFO" name="net.chesstango.uci.proxy.UciProxy"/>
-    <logger level="INFO" name="net.chesstango.uci.engine.UciTango"/>
+	<logger level="DEBUG" name="net.chesstango.uci.gui"/>
+    <logger level="INFO"  name="net.chesstango.uci.proxy"/>
+    <logger level="INFO"  name="net.chesstango.uci.engine"/>
 
     <appender name="STDOUT" class="ch.qos.logback.core.ConsoleAppender">
 		<encoder>
