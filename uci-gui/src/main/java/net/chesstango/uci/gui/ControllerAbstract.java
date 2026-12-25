@@ -149,20 +149,20 @@ public abstract class ControllerAbstract implements Controller {
 
     synchronized void sendRequestNoWaitResponse(UCIRequest request) {
         this.currentState = new StateNoWaitRsp();
-        log.trace("[{}] gui >> {}", engineName, request);
+        log.debug("[{}] gui >> {}", engineName, request);
         service.accept(request);
     }
 
     synchronized UCIResponse sendRequestWaitResponse(StateWaitRsp stateWaitRsp, UCIRequest request) {
         this.currentState = stateWaitRsp;
 
-        log.trace("[{}] gui >> {}", engineName, request);
+        log.debug("[{}] gui >> {}", engineName, request);
 
         service.accept(request);
 
         UCIResponse response = stateWaitRsp.waitResponse(request);
 
-        log.trace("[{}] gui << {}", engineName, response);
+        log.debug("[{}] gui << {}", engineName, response);
 
         return response;
     }
