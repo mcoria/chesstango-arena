@@ -15,6 +15,7 @@ import java.util.*;
  */
 public class MatchesByWDLReport implements Report {
 
+    @Getter
     private final List<ReportRowModel> reportRowModels = new ArrayList<>();
 
     private PrintStream out;

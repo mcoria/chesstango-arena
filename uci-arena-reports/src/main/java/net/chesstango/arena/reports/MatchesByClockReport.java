@@ -49,7 +49,7 @@ public class MatchesByClockReport implements Report {
                     for (PGNMove pgnMove : pgn.getPgnMoves()) {
 
                         /**
-                         * Ger the elapsed time for the current move
+                         * Get the elapsed time for the current move
                          */
                         Optional<String> elapsedTime = pgnMove.getCommand(PGNMove.ELAPSED_MOVE_TIME_COMMAND);
                         if (elapsedTime.isPresent()) {
@@ -78,17 +78,18 @@ public class MatchesByClockReport implements Report {
                     }
 
                     if (whiteRemainingTime.isPresent()) {
-                        Duration remainingTime = remainingTimeByEngine.getOrDefault(whiteEngine, Duration.ZERO);
                         Duration remainingTimeDuration = getTimeDuration(whiteRemainingTime.get());
+                        Duration remainingTime = remainingTimeByEngine.getOrDefault(whiteEngine, Duration.ZERO);
                         remainingTimeByEngine.put(whiteEngine, remainingTime.plus(remainingTimeDuration));
                     }
                     if (blackRemainingTime.isPresent()) {
-                        Duration remainingTime = remainingTimeByEngine.getOrDefault(blackEngine, Duration.ZERO);
                         Duration remainingTimeDuration = getTimeDuration(blackRemainingTime.get());
+                        Duration remainingTime = remainingTimeByEngine.getOrDefault(blackEngine, Duration.ZERO);
                         remainingTimeByEngine.put(blackEngine, remainingTime.plus(remainingTimeDuration));
                     }
                 });
 
+        // Prepara el ReportModel
         engines.forEach(engineName -> {
             Duration thinkingTime = thinkingTimeByEngine.getOrDefault(engineName, Duration.ZERO);
             Duration remainingTime = remainingTimeByEngine.getOrDefault(engineName, Duration.ZERO);
@@ -107,7 +108,6 @@ public class MatchesByClockReport implements Report {
                     remainingTime.toMinutesPart(),
                     remainingTime.toSecondsPart()
             );
-
             reportRowModels.add(row);
         });
 
