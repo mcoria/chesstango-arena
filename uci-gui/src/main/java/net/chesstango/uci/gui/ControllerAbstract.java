@@ -168,6 +168,7 @@ public abstract class ControllerAbstract implements Controller {
     }
 
     synchronized void sendRequestNoChangeState(UCIRequest request) {
+        log.debug("[{}] gui >> {}", engineName, request);
         service.accept(request);
     }
 }

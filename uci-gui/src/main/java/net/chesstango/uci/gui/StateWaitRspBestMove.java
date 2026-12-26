@@ -40,7 +40,9 @@ class StateWaitRspBestMove implements StateWaitRsp {
                 } else {
                     long timeOut = calcTimeOut((ReqGo) request);
                     wait(timeOut);
-                    controllerAbstract.sendRequestNoChangeState(UCIRequest.stop());
+                    if (response == null) {
+                        controllerAbstract.sendRequestNoChangeState(UCIRequest.stop());
+                    }
                     stopSent = true;
                 }
             }
@@ -53,7 +55,7 @@ class StateWaitRspBestMove implements StateWaitRsp {
     long calcTimeOut(ReqGo cmdGo) {
         return switch (cmdGo) {
             case ReqGoInfinite _ -> 1000 * 60 * 10;                         // 10 minutes
-            case ReqGoTime reqGoTime -> reqGoTime.getTimeOut() + 1000;
+            case ReqGoTime reqGoTime -> reqGoTime.getTimeOut() + 1000;      // + 1 seg
             case ReqGoDepth _ -> 1000 * 60 * 2;                             // 2 minutes
             case ReqGoFast reqGoFast -> Math.max(reqGoFast.getWTime(), reqGoFast.getBTime()) + 5000;
             default -> 1000 * 60 * 2;                                       // 2 minutes

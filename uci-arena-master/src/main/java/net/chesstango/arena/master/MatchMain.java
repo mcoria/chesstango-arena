@@ -8,6 +8,7 @@ import net.chesstango.arena.core.matchtypes.MatchByClock;
 import net.chesstango.arena.core.matchtypes.MatchType;
 import net.chesstango.arena.reports.MatchesByClockReport;
 import net.chesstango.arena.reports.MatchesBySearchManagerReport;
+import net.chesstango.arena.reports.MatchesByTerminationReport;
 import net.chesstango.arena.reports.MatchesByWDLReport;
 import net.chesstango.arena.master.common.ControllerPoolFactory;
 import net.chesstango.arena.master.common.MatchMultiple;
@@ -45,15 +46,12 @@ public class MatchMain {
     //private static final MatchType MATCH_TYPE = new MatchByClock(1000, 0); // Will time out
 
     private static final boolean DEBUG = false;
-    private static final MatchSide MATCH_SIDE = MatchSide.BOTH;
+    private static final MatchSide MATCH_SIDE = MatchSide.WHITE_ONLY;
 
-    // private static final String POLYGLOT_FILE = "C:/java/projects/chess/chess-utils/books/openings/polyglot-collection/komodo.bin";
-    private static final Path POLYGLOT_FILE = Path.of("C:/java/projects/chess/chess-utils/books/openings/polyglot-collection/komodo.bin");
-    // C:\java\projects\chess\chess-utils\books\openings\chesstango
-    //private static final String SYZYGY_PATH = "D:\\k8s_shared\\syzygy\\3-4-5";
-    private static final Set<Path> SYZYGY_PATH = Set.of(Path.of("D:\\k8s_shared\\syzygy\\3-4-5"),
-            Path.of("D:\\k8s_shared\\syzygy\\6-WDL"),
-            Path.of("D:\\k8s_shared\\syzygy\\6-DTZ")
+    private static final Path POLYGLOT_FILE = Path.of("C:\\java\\projects\\chess\\chess-utils\\books\\openings\\polyglot-collection\\komodo.bin");
+    private static final Set<Path> SYZYGY_PATH = Set.of(Path.of("D:\\syzygy\\3-4-5"),
+            Path.of("D:\\syzygy\\6-WDL"),
+            Path.of("D:\\syzygy\\6-DTZ")
     );
 
     private static final Path spike = Path.of("C:\\java\\projects\\chess\\chess-utils\\engines\\catalog_win\\Spike.json");
@@ -65,6 +63,8 @@ public class MatchMain {
     private static final Path tango_1_5 = Path.of("C:\\java\\projects\\chess\\chess-utils\\engines\\catalog_win\\Tango-v1.5.0.json");
     private static final Path tango_1_6 = Path.of("C:\\java\\projects\\chess\\chess-utils\\engines\\catalog_win\\Tango-v1.6.0.json");
     private static final Path tango_1_7 = Path.of("C:\\java\\projects\\chess\\chess-utils\\engines\\catalog_win\\Tango-v1.7.0-nobook.json");
+    private static final Path tango_1_12 = Path.of("C:\\java\\projects\\chess\\chess-utils\\engines\\catalog_win\\Tango-v1.12.0.json");
+    private static final Path tango_1_13 = Path.of("C:\\java\\projects\\chess\\chess-utils\\engines\\catalog_win\\Tango-v1.13.0.json");
     private static final Path obsedian = Path.of("C:\\java\\projects\\chess\\chess-utils\\engines\\catalog_win\\Obsidian.json");
     private static final Path arasan = Path.of("C:\\java\\projects\\chess\\chess-utils\\engines\\catalog_win\\Arasan.json");
 
@@ -81,27 +81,34 @@ public class MatchMain {
      */
     public static void main(String[] args) {
         //Supplier<Controller> engine1Supplier = ControllerFactory::createTangoController;
-
         Supplier<Controller> engine1Supplier = () -> ControllerFactory.createTangoControllerCustomConfig(config -> {
-            config.setHashSizeMB(64);
             config.setPolyglotFile(POLYGLOT_FILE);
             config.setSyzygyDirs(SYZYGY_PATH);
+            config.setHashSizeMB(64);
+            config.setAsyncSearch(true);
         });
 
-
         //Supplier<Controller> engine1Supplier = new Default();
-
         //Supplier<Controller> engine1Supplier = () -> ControllerFactory.createTangoControllerWithEvaluator(Evaluator::getInstance);
+        //Supplier<Controller> engine1Supplier = () -> ControllerFactory.createProxyController(tango_1_13);
 
         //Supplier<Controller> engine2Supplier = () -> ControllerFactory.createProxyController(tango);
-        Supplier<Controller> engine2Supplier = () -> ControllerFactory.createProxyController(tango_1_6);
+        Supplier<Controller> engine2Supplier = () -> ControllerFactory.createProxyController(tango_1_12);
 
 
         List<MatchResult> matchResult = new MatchMain(engine1Supplier, engine2Supplier)
-                .play(fromFEN());
+                .play(fromPGN());
 
         new MatchesByWDLReport()
                 .withMatchResults(matchResult)
+                .printReport(System.out);
+
+        new MatchesByTerminationReport()
+                .withMatchResults(matchResult)
+                .printReport(System.out);
+
+        new MatchesByClockReport()
+                .withMathResults(matchResult)
                 .printReport(System.out);
 
 
@@ -110,12 +117,6 @@ public class MatchMain {
                 //.breakByColor()
                 .withMathResults(matchResult)
                 .printReport(System.out);
-
-        new MatchesByClockReport()
-                .withMathResults(matchResult)
-                .printReport(System.out);
-
-
         /*
         // ES NECESARIO HABILITAR ESTADISTICAS PARA ESTE REPORTE
         new MatchesByTreeSummaryReport()
@@ -183,18 +184,20 @@ public class MatchMain {
     private static Stream<PGN> fromPGN() {
         String pgn =
                 """
-                        [Event "07a9a832-5a96-4365-b5cc-2f6e16674ce0-white"]
-                        [Site "uci-arena-worker-7dc86796-2bmj4"]
-                        [Date "2026.08.18"]
-                        [Round "?"]
-                        [White "Tango-v1.8.0"]
-                        [Black "Tango-v1.6.0"]
-                        [Result "0-1"]
-                        [Termination "normal"]
-                        [ArenaSearch "17"]
-                        
-                        1. d4 Nf6 2. c4 e6 3. Nf3 d5 4. Nc3 Bb4 5. Bg5 dxc4 6. e4 h6 7. Bxf6 Qxf6 8. Bxc4 c5 9. O-O
-                        """;
+                [Event "SCCT - Unique v150"]
+                [Site "?"]
+                [Date "2022.06.05"]
+                [Round "11"]
+                [White "X"]
+                [Black "X"]
+                [Result "*"]
+                [ECO "E83"]
+                [PlyCount "17"]
+                [EventDate "2022.??.??"]
+                
+                1. c4 Nf6 2. Nc3 g6 3. e4 d6 4. d4 Bg7 5. f3 O-O 6. Be3 a6 7. Qd2 Nc6 8. O-O-O
+                b5 9. h4 *
+                """;
 
         return Stream.of(PGN.from(pgn));
     }
