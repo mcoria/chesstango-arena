@@ -138,6 +138,17 @@ public class MatchesByClockReport implements Report {
                     remainingTime.toMinutesPart(),
                     remainingTime.toSecondsPart()
             );
+
+            Duration totalTime = Duration.ZERO;
+            totalTime = totalTime.plus(thinkingTime);
+            totalTime = totalTime.plus(remainingTime);
+            row.timeTotal = String.format("%02d:%02d:%02d:%02d",
+                    totalTime.toDaysPart(),
+                    totalTime.toHoursPart(),
+                    totalTime.toMinutesPart(),
+                    totalTime.toSecondsPart()
+            );
+
             reportRowModels.add(row);
         });
 
@@ -170,16 +181,15 @@ public class MatchesByClockReport implements Report {
 
     private void print() {
         out.print("\n Clock report \n");
-        out.print(" ______________________________________________________________________\n");
-        out.print("|ENGINE NAME                        |   ELAPSED TIME |  REMAINING TIME |\n");
-
+        out.print(" ________________________________________________________________________________________\n");
+        out.print("|ENGINE NAME                        |   ELAPSED TIME |  REMAINING TIME |      TOTAL TIME |\n");
         reportRowModels
                 .stream()
                 .sorted(theComparator)
                 .forEach(row -> {
-                    out.printf("|%34s |    %11s |     %11s |\n", row.engineName, row.elapsedTimeTotal, row.remainingTimeTotal);
+                    out.printf("|%34s |    %11s |     %11s |     %11s |\n", row.engineName, row.elapsedTimeTotal, row.remainingTimeTotal, row.timeTotal);
                 });
-        out.print(" ----------------------------------------------------------------------\n");
+        out.print(" ----------------------------------------------------------------------------------------\n");
     }
 
     @Getter
@@ -187,5 +197,6 @@ public class MatchesByClockReport implements Report {
         String engineName;
         String elapsedTimeTotal;
         String remainingTimeTotal;
+        String timeTotal;
     }
 }

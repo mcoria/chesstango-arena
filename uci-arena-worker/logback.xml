@@ -3,7 +3,7 @@
 		<appender-ref ref="STDOUT" />
 	</root>
 
-	<logger level="DEBUG" name="net.chesstango.uci.gui"/>
+	<logger level="INFO" name="net.chesstango.uci.gui"/>
     <logger level="INFO"  name="net.chesstango.uci.proxy"/>
     <logger level="INFO"  name="net.chesstango.uci.engine"/>
 
