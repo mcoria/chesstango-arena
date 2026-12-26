@@ -10,6 +10,10 @@ import java.io.PrintStream;
 import java.time.Duration;
 import java.util.*;
 
+import static net.chesstango.gardel.pgn.PGN.Result.BLACK_WINS;
+import static net.chesstango.gardel.pgn.PGN.Result.WHITE_WINS;
+import static net.chesstango.gardel.pgn.PGN.Termination.TIME_FORFEIT;
+
 /**
  * Este reporte resume las sessiones de engine Tango
  *
@@ -77,11 +81,37 @@ public class MatchesByClockReport implements Report {
                         turn = !turn;
                     }
 
+                    // En caso que el juego termine por TimeOut
+                    if (Objects.equals(pgn.getTermination(), TIME_FORFEIT)) {
+                        if (Objects.equals(pgn.getResult(), WHITE_WINS)) {
+                            if (blackRemainingTime.isPresent()) {
+                                Duration thinkingTime = thinkingTimeByEngine.getOrDefault(blackEngine, Duration.ZERO);
+
+                                Duration elapsedTimeDuration = getTimeDuration(blackRemainingTime.get());
+
+                                thinkingTimeByEngine.put(blackEngine, thinkingTime.plus(elapsedTimeDuration));
+
+                                blackRemainingTime = Optional.empty();
+                            }
+                        } else if (Objects.equals(pgn.getResult(), BLACK_WINS)) {
+                            if (whiteRemainingTime.isPresent()) {
+                                Duration thinkingTime = thinkingTimeByEngine.getOrDefault(whiteEngine, Duration.ZERO);
+
+                                Duration elapsedTimeDuration = getTimeDuration(whiteRemainingTime.get());
+
+                                thinkingTimeByEngine.put(whiteEngine, thinkingTime.plus(elapsedTimeDuration));
+
+                                whiteRemainingTime = Optional.empty();
+                            }
+                        }
+                    }
+
                     if (whiteRemainingTime.isPresent()) {
                         Duration remainingTimeDuration = getTimeDuration(whiteRemainingTime.get());
                         Duration remainingTime = remainingTimeByEngine.getOrDefault(whiteEngine, Duration.ZERO);
                         remainingTimeByEngine.put(whiteEngine, remainingTime.plus(remainingTimeDuration));
                     }
+
                     if (blackRemainingTime.isPresent()) {
                         Duration remainingTimeDuration = getTimeDuration(blackRemainingTime.get());
                         Duration remainingTime = remainingTimeByEngine.getOrDefault(blackEngine, Duration.ZERO);

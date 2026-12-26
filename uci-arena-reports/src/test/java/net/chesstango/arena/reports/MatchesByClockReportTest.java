@@ -14,54 +14,6 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
  */
 public class MatchesByClockReportTest {
 
-    @Test
-    void testWithMathResults_singlePGN01() {
-        // Arrange
-        MatchesByClockReport matchesByClockReport = new MatchesByClockReport();
-
-        String pgnString =
-                """
-                [Event "SCCT - Unique v150"]
-                [Site "?"]
-                [Date "2023.02.07"]
-                [Round "?"]
-                [White "Engine1"]
-                [Black "Engine2"]
-                [Result "*"]
-                [ECO "C16"]
-                [PlyCount "18"]
-                [EventDate "2022.??.??"]
-                
-                1. e4 {[%clk 00:02:59.500] [%emt 0:02:00.500]} e6 {[%clk 00:03:29.500] [%emt 0:01:30.400]}
-                2. d4 {[%clk 00:01:14.000] [%emt 0:01:45.500]} d5 {[%clk 00:02:19.600] [%emt 0:01:20.600]} *
-                """;
-
-        PGN pgn = PGN.from(pgnString);
-        MatchResult matchResult = new MatchResult(pgn, null, null);
-
-        // Act
-        matchesByClockReport.withMathResults(List.of(matchResult));
-
-        // Assert
-        assertEquals(2, matchesByClockReport.getReportRowModels().size());
-
-        MatchesByClockReport.ReportRowModel engine1Row = matchesByClockReport.getReportRowModels().stream()
-                .filter(row -> row.getEngineName().equals("Engine1"))
-                .findFirst()
-                .orElse(null);
-        assertNotNull(engine1Row);
-        assertEquals("00:00:03:46", engine1Row.getElapsedTimeTotal());
-        assertEquals("00:00:01:14", engine1Row.getRemainingTimeTotal());
-
-        MatchesByClockReport.ReportRowModel engine2Row = matchesByClockReport.getReportRowModels().stream()
-                .filter(row -> row.getEngineName().equals("Engine2"))
-                .findFirst()
-                .orElse(null);
-        assertNotNull(engine2Row);
-        assertEquals("00:00:02:51", engine2Row.getElapsedTimeTotal());
-        assertEquals("00:00:02:19", engine2Row.getRemainingTimeTotal());
-    }
-
 
     /**
      * Tests the {@code withMathResults} method in the {@code MatchesByClock} class.
@@ -221,5 +173,151 @@ public class MatchesByClockReportTest {
             assertEquals("00:00:00:00", rowModel.getElapsedTimeTotal());
             assertEquals("00:00:00:00", rowModel.getRemainingTimeTotal());
         }
+    }
+
+    @Test
+    void testWithMathResults_withClock() {
+        // Arrange
+        MatchesByClockReport matchesByClockReport = new MatchesByClockReport();
+
+        String pgnString =
+                """
+                [Event "SCCT - Unique v150"]
+                [Site "?"]
+                [Date "2023.02.07"]
+                [Round "?"]
+                [White "Engine1"]
+                [Black "Engine2"]
+                [Result "*"]
+                [ECO "C16"]
+                [PlyCount "18"]
+                [EventDate "2022.??.??"]
+                
+                1. e4 {[%clk 00:02:59.500] [%emt 0:02:00.500]} e6 {[%clk 00:03:29.600] [%emt 0:01:30.400]}
+                2. d4 {[%clk 00:01:14.000] [%emt 0:01:45.500]} d5 {[%clk 00:02:09.000] [%emt 0:01:20.600]} *
+                """;
+
+        PGN pgn = PGN.from(pgnString);
+        MatchResult matchResult = new MatchResult(pgn, null, null);
+
+        // Act
+        matchesByClockReport.withMathResults(List.of(matchResult));
+
+        // Assert
+        assertEquals(2, matchesByClockReport.getReportRowModels().size());
+
+        MatchesByClockReport.ReportRowModel engine1Row = matchesByClockReport.getReportRowModels().stream()
+                .filter(row -> row.getEngineName().equals("Engine1"))
+                .findFirst()
+                .orElse(null);
+        assertNotNull(engine1Row);
+        assertEquals("00:00:03:46", engine1Row.getElapsedTimeTotal());
+        assertEquals("00:00:01:14", engine1Row.getRemainingTimeTotal());
+
+        MatchesByClockReport.ReportRowModel engine2Row = matchesByClockReport.getReportRowModels().stream()
+                .filter(row -> row.getEngineName().equals("Engine2"))
+                .findFirst()
+                .orElse(null);
+        assertNotNull(engine2Row);
+        assertEquals("00:00:02:51", engine2Row.getElapsedTimeTotal());
+        assertEquals("00:00:02:09", engine2Row.getRemainingTimeTotal());
+    }
+
+    @Test
+    void testWithMathResults_WhiteLoseByTime() {
+        // Arrange
+        MatchesByClockReport matchesByClockReport = new MatchesByClockReport();
+
+        String pgnString =
+                """
+                [Event "SCCT - Unique v150"]
+                [Site "?"]
+                [Date "2023.02.07"]
+                [Round "?"]
+                [White "Engine1"]
+                [Black "Engine2"]
+                [Result "0-1"]
+                [Termination "time forfeit"]
+                [ECO "C16"]
+                [PlyCount "18"]
+                [EventDate "2022.??.??"]
+                
+                1. e4 {[%clk 00:02:59.500] [%emt 0:02:00.500]} e6 {[%clk 00:03:29.600] [%emt 0:01:30.400]}
+                2. d4 {[%clk 00:01:14.000] [%emt 0:01:45.500]} d5 {[%clk 00:02:09.000] [%emt 0:01:20.600]} 0-1
+                """;
+
+        PGN pgn = PGN.from(pgnString);
+        MatchResult matchResult = new MatchResult(pgn, null, null);
+
+        // Act
+        matchesByClockReport.withMathResults(List.of(matchResult));
+
+        // Assert
+        assertEquals(2, matchesByClockReport.getReportRowModels().size());
+
+        MatchesByClockReport.ReportRowModel engine1Row = matchesByClockReport.getReportRowModels().stream()
+                .filter(row -> row.getEngineName().equals("Engine1"))
+                .findFirst()
+                .orElse(null);
+        assertNotNull(engine1Row);
+        assertEquals("00:00:05:00", engine1Row.getElapsedTimeTotal());
+        assertEquals("00:00:00:00", engine1Row.getRemainingTimeTotal());
+
+        MatchesByClockReport.ReportRowModel engine2Row = matchesByClockReport.getReportRowModels().stream()
+                .filter(row -> row.getEngineName().equals("Engine2"))
+                .findFirst()
+                .orElse(null);
+        assertNotNull(engine2Row);
+        assertEquals("00:00:02:51", engine2Row.getElapsedTimeTotal());
+        assertEquals("00:00:02:09", engine2Row.getRemainingTimeTotal());
+    }
+
+    @Test
+    void testWithMathResults_BlackLoseByTime() {
+        // Arrange
+        MatchesByClockReport matchesByClockReport = new MatchesByClockReport();
+
+        String pgnString =
+                """
+                [Event "SCCT - Unique v150"]
+                [Site "?"]
+                [Date "2023.02.07"]
+                [Round "?"]
+                [White "Engine1"]
+                [Black "Engine2"]
+                [Result "1-0"]
+                [Termination "time forfeit"]
+                [ECO "C16"]
+                [PlyCount "18"]
+                [EventDate "2022.??.??"]
+                
+                1. e4 {[%clk 00:02:59.500] [%emt 0:02:00.500]} e6 {[%clk 00:03:29.600] [%emt 0:01:30.400]}
+                2. d4 {[%clk 00:01:14.000] [%emt 0:01:45.500]} 0-1
+                """;
+
+        PGN pgn = PGN.from(pgnString);
+        MatchResult matchResult = new MatchResult(pgn, null, null);
+
+        // Act
+        matchesByClockReport.withMathResults(List.of(matchResult));
+
+        // Assert
+        assertEquals(2, matchesByClockReport.getReportRowModels().size());
+
+        MatchesByClockReport.ReportRowModel engine1Row = matchesByClockReport.getReportRowModels().stream()
+                .filter(row -> row.getEngineName().equals("Engine1"))
+                .findFirst()
+                .orElse(null);
+        assertNotNull(engine1Row);
+        assertEquals("00:00:03:46", engine1Row.getElapsedTimeTotal());
+        assertEquals("00:00:01:14", engine1Row.getRemainingTimeTotal());
+
+        MatchesByClockReport.ReportRowModel engine2Row = matchesByClockReport.getReportRowModels().stream()
+                .filter(row -> row.getEngineName().equals("Engine2"))
+                .findFirst()
+                .orElse(null);
+        assertNotNull(engine2Row);
+        assertEquals("00:00:05:00", engine2Row.getElapsedTimeTotal());
+        assertEquals("00:00:00:00", engine2Row.getRemainingTimeTotal());
     }
 }
