@@ -3,6 +3,7 @@ package net.chesstango.uci.gui;
 
 import lombok.Setter;
 import lombok.extern.slf4j.Slf4j;
+import net.chesstango.goyeneche.UCICommand;
 import net.chesstango.goyeneche.UCIGui;
 import net.chesstango.goyeneche.UCIService;
 import net.chesstango.goyeneche.requests.ReqGo;
@@ -69,7 +70,13 @@ public abstract class ControllerAbstract implements Controller {
         };
 
         this.service = service;
-        this.service.setUCIOutputStream(new UCIOutputStreamGuiExecutor(messageExecutor));
+        this.service.setUCIOutputStream( new UCIOutputStreamGuiExecutor(messageExecutor) {
+            @Override
+            public void accept(UCICommand uciCommand) {
+                log.debug("[{}] gui << {}", engineName, uciCommand);
+                super.accept(uciCommand);
+            }
+        });
     }
 
     @Override
@@ -161,8 +168,6 @@ public abstract class ControllerAbstract implements Controller {
         service.accept(request);
 
         UCIResponse response = stateWaitRsp.waitResponse(request);
-
-        log.debug("[{}] gui << {}", engineName, response);
 
         return response;
     }
